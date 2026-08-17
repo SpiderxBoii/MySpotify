@@ -1,0 +1,937 @@
+* {
+  box-sizing: border-box;
+}
+
+/* =========================
+   ROOT
+========================= */
+
+:root {
+  --white: #ffffff;
+
+  --cream: #f5e9d8;
+
+  --gold: #ffe0a1;
+
+  --glass: rgba(12, 18, 32, 0.65);
+
+  --border: rgba(255, 255, 255, 0.16);
+}
+
+/* =========================
+   RESET
+========================= */
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+
+  overflow: hidden;
+}
+
+body {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: #080d19;
+
+  color: var(--white);
+}
+
+/* =========================
+   APP
+========================= */
+
+#app {
+  position: relative;
+
+  width: 100%;
+
+  height: 100dvh;
+
+  min-height: 100svh;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  touch-action: manipulation;
+}
+
+/* =========================
+   SKY
+========================= */
+
+.sky {
+  position: absolute;
+
+  inset: -8%;
+
+  background: linear-gradient(
+    180deg,
+    #070c18 0%,
+    #111a31 42%,
+    #463d5d 67%,
+    #bd735f 88%,
+    #f0b16e 100%
+  );
+
+  transition:
+    background 5s ease,
+    filter 2s ease,
+    transform 8s ease;
+}
+
+/* DAWN */
+
+#app.dawn .sky {
+  background: linear-gradient(
+    180deg,
+    #27345a 0%,
+    #695b79 40%,
+    #bd7770 68%,
+    #efa46e 87%,
+    #ffe0a4 100%
+  );
+
+  filter: saturate(1.12);
+
+  transform: scale(1.03);
+}
+
+/* DAY */
+
+#app.day .sky {
+  background: linear-gradient(
+    180deg,
+    #709dc4 0%,
+    #aebdc5 42%,
+    #e2b18a 72%,
+    #ffd8a5 100%
+  );
+
+  filter: saturate(0.92);
+}
+
+/* =========================
+   STARS
+========================= */
+
+.stars {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0.85;
+
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 238, 190, 0.65) 0 1px, transparent 1.5px);
+
+  background-size:
+    97px 83px,
+    151px 139px;
+
+  transition: opacity 2.5s ease;
+}
+
+#app.dawn .stars {
+  opacity: 0.3;
+}
+
+#app.day .stars {
+  opacity: 0;
+}
+
+/* =========================
+   AURORA
+========================= */
+
+.aurora {
+  position: absolute;
+
+  inset: 5% -10% 20%;
+
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    rgba(255, 174, 123, 0.2),
+    transparent 58%
+  );
+
+  filter: blur(35px);
+
+  opacity: 0.6;
+
+  transition: opacity 3s ease;
+}
+
+#app.day .aurora {
+  opacity: 0.12;
+}
+
+/* =========================
+   SUN
+========================= */
+
+.sun {
+  position: absolute;
+
+  width: clamp(90px, 17vw, 190px);
+
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  left: 50%;
+
+  bottom: -8%;
+
+  transform: translateX(-50%);
+
+  background: #fff0ae;
+
+  box-shadow:
+    0 0 70px 25px rgba(255, 190, 105, 0.32),
+    0 0 170px 60px rgba(255, 154, 91, 0.2);
+
+  transition:
+    bottom 7s cubic-bezier(0.18, 0.7, 0.2, 1),
+    transform 7s ease;
+}
+
+#app.dawn .sun {
+  bottom: 24%;
+}
+
+#app.day .sun {
+  bottom: 49%;
+
+  transform: translateX(-50%) scale(0.88);
+}
+
+/* =========================
+   HORIZON
+========================= */
+
+.horizon {
+  position: absolute;
+
+  left: -20%;
+
+  right: -20%;
+
+  bottom: -18%;
+
+  height: 58%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 205, 137, 0.43),
+    transparent 64%
+  );
+
+  filter: blur(22px);
+}
+
+/* =========================
+   CLOUDS
+========================= */
+
+.cloud {
+  position: absolute;
+
+  width: clamp(170px, 22vw, 260px);
+
+  height: 55px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 239, 218, 0.08);
+
+  filter: blur(5px);
+
+  z-index: 3;
+
+  animation: drift 38s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+
+  position: absolute;
+
+  border-radius: 50%;
+
+  background: inherit;
+}
+
+.cloud::before {
+  width: 100px;
+
+  height: 100px;
+
+  left: 42px;
+
+  top: -48px;
+}
+
+.cloud::after {
+  width: 82px;
+
+  height: 82px;
+
+  right: 28px;
+
+  top: -34px;
+}
+
+.cloud-a {
+  top: 22%;
+
+  left: -300px;
+}
+
+.cloud-b {
+  top: 36%;
+
+  left: -500px;
+
+  animation-duration: 48s;
+
+  animation-delay: -14s;
+}
+
+.cloud-c {
+  top: 13%;
+
+  left: -650px;
+
+  animation-duration: 55s;
+
+  animation-delay: -27s;
+
+  opacity: 0.55;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(155vw);
+  }
+}
+
+/* =========================
+   MIST
+========================= */
+
+.mist {
+  position: absolute;
+
+  left: -15%;
+
+  width: 130%;
+
+  height: 18%;
+
+  border-radius: 50%;
+
+  background: rgba(255, 244, 224, 0.08);
+
+  filter: blur(25px);
+
+  z-index: 4;
+
+  animation: haze 15s ease-in-out infinite alternate;
+}
+
+.mist-a {
+  bottom: 25%;
+}
+
+.mist-b {
+  bottom: 40%;
+
+  animation-delay: -6s;
+}
+
+@keyframes haze {
+  to {
+    transform: translateX(5%) scale(1.05);
+  }
+}
+
+/* =========================
+   CINEMATIC EFFECTS
+========================= */
+
+.vignette {
+  position: absolute;
+
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(0, 0, 0, 0.46)
+  );
+
+  z-index: 20;
+
+  pointer-events: none;
+}
+
+.grain {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 21;
+
+  opacity: 0.05;
+
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar {
+  position: absolute;
+
+  z-index: 30;
+
+  inset: 0 0 auto;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: clamp(16px, 3vw, 30px) clamp(18px, 4vw, 42px);
+
+  font-size: clamp(9px, 1.2vw, 12px);
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.clock {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================
+   STORY
+========================= */
+
+.story {
+  position: absolute;
+
+  z-index: 30;
+
+  left: 50%;
+
+  top: 50%;
+
+  width: min(700px, 88vw);
+
+  transform: translate(-50%, -50%);
+
+  text-align: center;
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+
+  padding: 20px;
+}
+
+.story.exit {
+  opacity: 0;
+
+  transform: translate(-50%, -47%) scale(0.98);
+
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: clamp(9px, 1.4vw, 12px);
+
+  letter-spacing: 0.25em;
+
+  text-transform: uppercase;
+
+  color: var(--cream);
+
+  margin-bottom: clamp(13px, 2vw, 20px);
+}
+
+.story h1 {
+  font:
+    400 clamp(52px, 9vw, 105px)/0.95 Georgia,
+    serif;
+
+  margin: 0 0 clamp(14px, 2vw, 20px);
+
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.story p {
+  font:
+    400 clamp(19px, 3vw, 30px)/1.35 Georgia,
+    serif;
+
+  color: var(--cream);
+
+  margin: 0 0 clamp(25px, 4vw, 36px);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.primary {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+
+  background: rgba(255, 255, 255, 0.08);
+
+  color: white;
+
+  border-radius: 999px;
+
+  padding: 13px 21px;
+
+  min-height: 46px;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.primary:active {
+  transform: scale(0.97);
+}
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress {
+  position: absolute;
+
+  z-index: 31;
+
+  left: 0;
+
+  right: 0;
+
+  bottom: 0;
+
+  height: 2px;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress i {
+  display: block;
+
+  width: 18%;
+
+  height: 100%;
+
+  background: var(--gold);
+
+  transition: width 1s ease;
+}
+
+/* =========================
+   MORNING UI
+========================= */
+
+.morning {
+  position: absolute;
+
+  z-index: 30;
+
+  inset: 0;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: opacity 1.3s ease;
+}
+
+#app.day .morning {
+  opacity: 1;
+
+  pointer-events: auto;
+}
+
+/* =========================
+   WELCOME
+========================= */
+
+.welcome {
+  position: absolute;
+
+  left: clamp(18px, 4vw, 42px);
+
+  bottom: clamp(22px, 4vw, 38px);
+}
+
+.welcome span {
+  font-size: 11px;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.welcome h2 {
+  font:
+    400 clamp(31px, 4.5vw, 50px) Georgia,
+    serif;
+
+  margin: 8px 0 3px;
+}
+
+.welcome p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* =========================
+   MUSIC PLAYER
+========================= */
+
+.player {
+  position: absolute;
+
+  right: clamp(14px, 3vw, 30px);
+
+  bottom: clamp(18px, 3vw, 30px);
+
+  width: min(300px, calc(100vw - 36px));
+
+  padding: 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  background: rgba(12, 18, 32, 0.65);
+
+  backdrop-filter: blur(18px);
+
+  border-radius: 18px;
+
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+}
+
+.player-top {
+  display: flex;
+
+  justify-content: space-between;
+
+  font-size: 11px;
+
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.player-top button {
+  border: 0;
+
+  background: none;
+
+  color: white;
+
+  cursor: pointer;
+}
+
+.song {
+  font:
+    20px Georgia,
+    serif;
+
+  margin: 11px 0;
+}
+
+.bar {
+  height: 3px;
+
+  background: rgba(255, 255, 255, 0.1);
+
+  border-radius: 5px;
+
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+
+  width: 0;
+
+  height: 100%;
+
+  background: var(--gold);
+}
+
+.controls {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 12px;
+}
+
+.controls button {
+  width: 35px;
+
+  height: 35px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  background: rgba(255, 255, 255, 0.08);
+
+  color: white;
+
+  cursor: pointer;
+}
+
+.controls .play {
+  background: var(--gold);
+
+  color: #1b1620;
+
+  border: 0;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast {
+  position: absolute;
+
+  z-index: 40;
+
+  left: 50%;
+
+  top: 16%;
+
+  transform: translate(-50%, -10px);
+
+  opacity: 0;
+
+  max-width: 90vw;
+
+  text-align: center;
+
+  padding: 10px 16px;
+
+  border-radius: 999px;
+
+  background: rgba(10, 16, 28, 0.8);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+
+  transform: translate(-50%, 0);
+}
+
+/* =========================
+   HINT
+========================= */
+
+.hint {
+  position: absolute;
+
+  z-index: 30;
+
+  left: 50%;
+
+  bottom: 24px;
+
+  transform: translateX(-50%);
+
+  font-size: 10px;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.5);
+
+  transition: opacity 0.7s ease;
+
+  white-space: nowrap;
+}
+
+#app.day .hint {
+  opacity: 0;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 18px;
+  }
+
+  .story {
+    width: 94vw;
+
+    padding: 14px;
+  }
+
+  .story h1 {
+    font-size: clamp(50px, 16vw, 74px);
+  }
+
+  .story p {
+    font-size: 20px;
+  }
+
+  .welcome {
+    bottom: 22px;
+  }
+
+  .welcome h2 {
+    font-size: 32px;
+  }
+
+  .player {
+    bottom: 102px;
+
+    right: 18px;
+
+    width: calc(100vw - 36px);
+  }
+
+  .hint {
+    bottom: 18px;
+
+    font-size: 8px;
+  }
+}
+
+/* =========================
+   LANDSCAPE MOBILE
+========================= */
+
+@media (max-height: 620px) and (orientation: landscape) {
+  .story {
+    top: 48%;
+
+    transform: translate(-50%, -50%) scale(0.78);
+  }
+
+  .story p {
+    margin-bottom: 12px;
+  }
+
+  .player {
+    bottom: 12px;
+
+    width: 250px;
+  }
+
+  .welcome {
+    bottom: 12px;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .story {
+    width: 80vw;
+  }
+
+  .player {
+    width: 290px;
+  }
+}
+
+/* =========================
+   LARGE DESKTOP
+========================= */
+
+@media (min-width: 1600px) {
+  .story {
+    width: 800px;
+  }
+
+  .story h1 {
+    font-size: 115px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}
