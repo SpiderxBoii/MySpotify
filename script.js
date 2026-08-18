@@ -165,65 +165,74 @@ action.addEventListener("click", () => {
 ========================================= */
 
 const songs = [
-  ["Sunrise", "assets/music/song1.mp3"],
+  ["Atif Aslam: Pehli Dafa Song", "assets/music/Pehli_Dafa.mp3"],
 
-  ["Chai Time", "assets/music/song2.mp3"],
+  ["Tum Ho", "assets/music/Tum_Ho.mp3"],
 
-  ["Mountain Morning", "assets/music/song3.mp3"],
+  ["Tera Hone Laga Hoon", "assets/music/Tera_Hone_laga_hoon.mp3"],
 
-  ["Peaceful Piano", "assets/music/song4.mp3"],
+  ["Bin Tere", "assets/music/Bin_Tere.mp3"],
 
-  ["Happy Morning", "assets/music/song5.mp3"],
+  ["Tum Ho Toh", "assets/music/Tum_Ho_Toh.mp3"],
 
-  ["Golden Hour", "assets/music/song6.mp3"],
+  ["O Rangrez", "assets/music/O_Rangrez.mp3"],
 
-  ["Morning Hour", "assets/music/song7.mp3"],
+  ["Samjhawan", "assets/music/Samjhawan.mp3"],
 
-  ["What a Morning", "assets/music/song8.mp3"],
+  ["Jiya Dhadak Dhadak Jaye", "assets/music/Jiya_Dhadak_Dhadak_Jaye.mp3"],
 
-  ["A Soft Morning", "assets/music/song9.mp3"],
+  ["Tere Bina", "assets/music/Tere_Bina.mp3"],
 
-  ["Coffee & Sunshine", "assets/music/song10.mp3"],
+  ["Ishqa Ve", "assets/music/Ishqa_Ve.mp3"],
 
-  ["Dreamy Morning", "assets/music/song11.mp3"],
+  [
+    "Kiska Hai Ye Tumko Intezar Main Hoon Na",
+    "assets/music/Kiska_Hai_Ye_Tumko_Intezar_Main_Hoon_Na.mp3",
+  ],
 
-  ["Mountain Breeze", "assets/music/song12.mp3"],
+  ["Naina Da Kya Kasoor", "assets/music/Naina_Da_Kya_Kasoor.mp3"],
 
-  ["First Light", "assets/music/song13.mp3"],
+  ["Hoshwalon Ko Khabar Kya", "assets/music/Hoshwalon_Ko_Khabar_Kya.mp3"],
 
-  ["Morning Clouds", "assets/music/song14.mp3"],
+  ["Saudebaazi", "assets/music/Saudebaazi.mp3"],
 
-  ["Warm Sunshine", "assets/music/song15.mp3"],
+  [
+    "Hona Tha Pyar Hua Mere Yaar",
+    "assets/music/Hona_Tha_Pyar_Hua_Mere_Yaar.mp3",
+  ],
 
-  ["Quiet Mountains", "assets/music/song16.mp3"],
+  ["Channa Ve", "assets/music/Channa_Ve.mp3"],
 
-  ["A Beautiful Day", "assets/music/song17.mp3"],
+  [
+    "Dil Kyun Yeh Mera Shor Kare",
+    "assets/music/Dil_Kyun_Yeh_Mera_Shor_Kare.mp3",
+  ],
 
-  ["Sunlight & Tea", "assets/music/song18.mp3"],
+  ["Yeh Fitoor Mera", "assets/music/Yeh_Fitoor_Mera.mp3"],
 
-  ["Peaceful Sunrise", "assets/music/song19.mp3"],
+  ["Phir Le Aya Dil", "assets/music/Phir_Le_Aya_Dil.mp3"],
 
-  ["Until The Morning", "assets/music/song20.mp3"],
+  ["Maana Ke Hum Yaar Nahin", "assets/music/Maana_Ke_Hum_Yaar_Nahin.mp3"],
 
-  ["Morning Melody", "assets/music/song21.mp3"],
+  ["Aaj Din Chadheya", "assets/music/Aaj_Din_Chadheya.mp3"],
 
-  ["Whispers of Dawn", "assets/music/song22.mp3"],
+  ["Teri Deewani", "assets/music/Teri_Deewani.mp3"],
 
-  ["Tea Under the Sun", "assets/music/song23.mp3"],
+  ["Enna Sona", "assets/music/Enna_Sona.mp3"],
 
-  ["Into the Sunrise", "assets/music/song24.mp3"],
+  ["Saibo", "assets/music/Saibo.mp3"],
 
-  ["Misty Mountain", "assets/music/song25.mp3"],
+  ["Pal Pal Har Pal", "assets/music/Pal_Pal_Har_Pal.mp3"],
 
-  ["A Little Sunshine", "assets/music/song26.mp3"],
+  ["Haan Ke Haan", "assets/music/Haan_Ke_Haan.mp3"],
 
-  ["Dawn by the Window", "assets/music/song27.mp3"],
+  ["Kinna Sona", "assets/music/Kinna_Sona.mp3"],
 
-  ["Clouds & Coffee", "assets/music/song28.mp3"],
+  ["Humsafar", "assets/music/Humsafar.mp3"],
 
-  ["Golden Morning", "assets/music/song29.mp3"],
+  ["Tere Bin", "assets/music/Tere_Bin.mp3"],
 
-  ["Where The Morning Begins", "assets/music/song30.mp3"],
+  ["SAB TERA", "assets/music/SAB_TERA.mp3"],
 ];
 
 let currentSong = 0;
